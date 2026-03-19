@@ -1,0 +1,40 @@
+{
+  "name": "ntbc",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "build:web": "turbo run build --filter=ntbc-web",
+    "check-types": "turbo run check-types",
+    "dev": "turbo run dev --parallel --filter=ntbc-web",
+    "dev:web": "turbo run dev --filter=ntbc-web",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "lint": "turbo run lint",
+    "sst:dev": "cross-env SST_STAGE=dev npx sst@latest dev",
+    "sst:deploy:staging": "cross-env SST_STAGE=staging npx sst@latest deploy",
+    "sst:deploy:production": "cross-env SST_STAGE=production npx sst@latest deploy",
+    "sst:remove:dev": "cross-env SST_STAGE=dev npx sst@latest remove",
+    "sst:remove:staging": "cross-env SST_STAGE=staging npx sst@latest remove",
+    "sst:remove:production": "cross-env SST_STAGE=production npx sst@latest remove",
+    "sst:install:tunnel": "npx sst@latest tunnel install",
+    "shadcn:add": "npx shadcn@latest add"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "8.10.152",
+    "cross-env": "^10.0.0",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.6",
+    "typescript": "5.9.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@10.8.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "sst": "3.17.12",
+    "zod": "^4.1.11"
+  }
+}
